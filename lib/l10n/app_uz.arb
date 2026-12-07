@@ -1,0 +1,12 @@
+{
+  "@@locale": "uz",
+  "appTitle": "CSRender",
+  "navMain": "Asosiy",
+  "navMatches": "Matchlar",
+  "navHighlights": "Lavhalar",
+  "navProfile": "Profil",
+  "comingSoon": "Bu bo‘lim tayyorlanmoqda.",
+  "signInTitle": "CSRender’ga kirish",
+  "signInWithTelegram": "Telegram orqali kirish",
+  "language": "Til"
+}

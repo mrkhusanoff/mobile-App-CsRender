@@ -1,0 +1,12 @@
+{
+  "@@locale": "ru",
+  "appTitle": "CSRender",
+  "navMain": "Главная",
+  "navMatches": "Матчи",
+  "navHighlights": "Моменты",
+  "navProfile": "Профиль",
+  "comingSoon": "Этот раздел в разработке.",
+  "signInTitle": "Вход в CSRender",
+  "signInWithTelegram": "Войти через Telegram",
+  "language": "Язык"
+}

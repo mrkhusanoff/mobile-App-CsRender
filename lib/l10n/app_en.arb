@@ -1,0 +1,12 @@
+{
+  "@@locale": "en",
+  "appTitle": "CSRender",
+  "navMain": "Main",
+  "navMatches": "Matches",
+  "navHighlights": "Highlights",
+  "navProfile": "Profile",
+  "comingSoon": "This section is under construction.",
+  "signInTitle": "Sign in to CSRender",
+  "signInWithTelegram": "Sign in with Telegram",
+  "language": "Language"
+}
