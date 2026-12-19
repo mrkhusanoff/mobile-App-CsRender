@@ -118,11 +118,17 @@ abstract class AppLocalizations {
   /// **'Matches'**
   String get navMatches;
 
-  /// No description provided for @navHighlights.
+  /// No description provided for @navNews.
   ///
   /// In en, this message translates to:
-  /// **'Highlights'**
-  String get navHighlights;
+  /// **'News'**
+  String get navNews;
+
+  /// No description provided for @navStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get navStatistics;
 
   /// No description provided for @navProfile.
   ///
@@ -142,17 +148,299 @@ abstract class AppLocalizations {
   /// **'Sign in to CSRender'**
   String get signInTitle;
 
-  /// No description provided for @signInWithTelegram.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in with Telegram'**
-  String get signInWithTelegram;
-
   /// No description provided for @language.
   ///
   /// In en, this message translates to:
   /// **'Language'**
   String get language;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let’s grow together'**
+  String get loginTitle;
+
+  /// No description provided for @loginDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your account to see your statistics and highlights.'**
+  String get loginDescription;
+
+  /// No description provided for @loginSteam.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Steam'**
+  String get loginSteam;
+
+  /// No description provided for @loginFaceit.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with FACEIT'**
+  String get loginFaceit;
+
+  /// No description provided for @loginSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get loginSoon;
+
+  /// No description provided for @loginNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your Steam account to continue.'**
+  String get loginNotice;
+
+  /// No description provided for @authExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The sign-in link has expired. Try again.'**
+  String get authExpired;
+
+  /// No description provided for @authProviderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The platform did not confirm the sign-in. Try again.'**
+  String get authProviderFailed;
+
+  /// No description provided for @authHumanVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the verification on the website first, then try again.'**
+  String get authHumanVerification;
+
+  /// No description provided for @authAccountConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This Steam account is already linked to another profile.'**
+  String get authAccountConflict;
+
+  /// No description provided for @authTelegramConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This Telegram account already has its own profile. Profiles are not merged automatically.'**
+  String get authTelegramConflict;
+
+  /// No description provided for @authNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network problem. Check your connection and try again.'**
+  String get authNetwork;
+
+  /// No description provided for @authSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has ended. Please sign in again.'**
+  String get authSessionExpired;
+
+  /// No description provided for @authInvalidRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in failed. Please try again.'**
+  String get authInvalidRequest;
+
+  /// No description provided for @profileAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get profileAccount;
+
+  /// No description provided for @linkConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get linkConnected;
+
+  /// No description provided for @linkNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get linkNotConnected;
+
+  /// No description provided for @profileLinkTelegram.
+  ///
+  /// In en, this message translates to:
+  /// **'Link Telegram'**
+  String get profileLinkTelegram;
+
+  /// No description provided for @profileLinkTelegramHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Connect your account to Telegram.'**
+  String get profileLinkTelegramHint;
+
+  /// No description provided for @profileSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get profileSignOut;
+
+  /// No description provided for @telegramLinkedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram connected.'**
+  String get telegramLinkedDone;
+
+  /// No description provided for @loginFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in securely with your account'**
+  String get loginFoot;
+
+  /// No description provided for @loginPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview the app'**
+  String get loginPreview;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Data use and security'**
+  String get privacyNote;
+
+  /// No description provided for @privacyP1.
+  ///
+  /// In en, this message translates to:
+  /// **'CS RENDER uses your Telegram user ID, linked Steam profile and match statistics to identify your account and display statistics and highlights. Steam sign-in takes place on Steam’s website.'**
+  String get privacyP1;
+
+  /// No description provided for @privacyP2.
+  ///
+  /// In en, this message translates to:
+  /// **'We use your data only to provide the service and for the purposes described in this policy. We do not perform actions on your account without your authorization.'**
+  String get privacyP2;
+
+  /// No description provided for @privacyP3.
+  ///
+  /// In en, this message translates to:
+  /// **'We take technical and organizational measures to protect your data. However, we cannot guarantee absolute security. These terms do not limit our liability under applicable law.'**
+  String get privacyP3;
+
+  /// No description provided for @termsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use'**
+  String get termsTitle;
+
+  /// No description provided for @termsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you discover a vulnerability, report it to us without exploiting it or accessing other users’ data. Damaging the system and obtaining data without authorization are prohibited.'**
+  String get termsBody;
+
+  /// No description provided for @privacyClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get privacyClose;
+
+  /// No description provided for @recentMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Matches'**
+  String get recentMatches;
+
+  /// No description provided for @mcoinBannerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'CS RENDER — MCOIN: packages for premium renders'**
+  String get mcoinBannerLabel;
+
+  /// No description provided for @matchesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no matches yet. Refresh the page.'**
+  String get matchesEmpty;
+
+  /// No description provided for @matchesError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load your matches. Please try again.'**
+  String get matchesError;
+
+  /// No description provided for @matchesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your matches…'**
+  String get matchesLoading;
+
+  /// No description provided for @reload.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get reload;
+
+  /// No description provided for @newsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'CS2 NEWS'**
+  String get newsTitle;
+
+  /// No description provided for @newsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Official updates from Valve'**
+  String get newsSubtitle;
+
+  /// No description provided for @newsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading latest news…'**
+  String get newsLoading;
+
+  /// No description provided for @newsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load news.'**
+  String get newsError;
+
+  /// No description provided for @newsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No news available right now.'**
+  String get newsEmpty;
+
+  /// No description provided for @newsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get newsRetry;
+
+  /// No description provided for @newsShowMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get newsShowMore;
+
+  /// No description provided for @newsArticleLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the article…'**
+  String get newsArticleLoading;
+
+  /// No description provided for @newsBack.
+  ///
+  /// In en, this message translates to:
+  /// **'← Back'**
+  String get newsBack;
+
+  /// No description provided for @newsBy.
+  ///
+  /// In en, this message translates to:
+  /// **'by'**
+  String get newsBy;
+
+  /// No description provided for @newsReadTime.
+  ///
+  /// In en, this message translates to:
+  /// **'min read'**
+  String get newsReadTime;
 }
 
 class _AppLocalizationsDelegate
