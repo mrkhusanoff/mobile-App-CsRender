@@ -1,58 +1,94 @@
 import 'package:flutter/material.dart';
 
+import '../auth/auth_controller.dart';
+import '../data/match_source.dart';
+import '../data/news.dart';
 import '../l10n/generated/app_localizations.dart';
+import 'home_tab.dart';
+import 'matches_tab.dart';
+import 'news_tab.dart';
+import 'profile_tab.dart';
 
-/// App frame with the same four main sections as the csrender.uz bottom bar.
+/// App frame with the same five sections as the csrender.uz bottom bar.
 class HomeShell extends StatefulWidget {
   const HomeShell({
     super.key,
+    required this.auth,
     required this.locale,
     required this.onLocaleChanged,
+    this.newsSource,
   });
 
+  final AuthController auth;
   final Locale locale;
   final ValueChanged<Locale> onLocaleChanged;
+
+  /// Defaults to the live csrender.uz news API.
+  final NewsSource? newsSource;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
 }
 
 class _HomeShellState extends State<HomeShell> {
+  static const _profileIndex = 4;
+
   int _index = 0;
+  late final NewsSource _news = widget.newsSource ?? HttpNewsSource();
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final titles = [t.navMain, t.navMatches, t.navHighlights, t.navProfile];
+    final titles = [
+      t.navMain,
+      t.navMatches,
+      t.navNews,
+      t.navStatistics,
+      t.navProfile,
+    ];
     return Scaffold(
       appBar: AppBar(title: Text(titles[_index])),
-      body: _index == 3
-          ? _ProfilePlaceholder(
-              locale: widget.locale,
-              onLocaleChanged: widget.onLocaleChanged,
-            )
-          : _ComingSoon(text: t.comingSoon),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (index) => setState(() => _index = index),
-        destinations: [
-          NavigationDestination(
-              icon: const Icon(Icons.home_outlined),
-              selectedIcon: const Icon(Icons.home),
-              label: t.navMain),
-          NavigationDestination(
-              icon: const Icon(Icons.sports_esports_outlined),
-              selectedIcon: const Icon(Icons.sports_esports),
-              label: t.navMatches),
-          NavigationDestination(
-              icon: const Icon(Icons.movie_outlined),
-              selectedIcon: const Icon(Icons.movie),
-              label: t.navHighlights),
-          NavigationDestination(
-              icon: const Icon(Icons.person_outline),
-              selectedIcon: const Icon(Icons.person),
-              label: t.navProfile),
-        ],
+      body: switch (_index) {
+        0 => const HomeTab(source: SampleMatchSource()),
+        1 => const MatchesTab(source: SampleMatchSource()),
+        2 => NewsTab(source: _news),
+        _profileIndex => ProfileTab(
+            auth: widget.auth,
+            locale: widget.locale,
+            onLocaleChanged: widget.onLocaleChanged,
+          ),
+        _ => _ComingSoon(text: t.comingSoon),
+      },
+      bottomNavigationBar: DecoratedBox(
+        decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: Color(0xFF202833))),
+        ),
+        child: NavigationBar(
+          selectedIndex: _index,
+          onDestinationSelected: (index) => setState(() => _index = index),
+          destinations: [
+            NavigationDestination(
+                icon: const Icon(Icons.home_outlined),
+                selectedIcon: const Icon(Icons.home_outlined),
+                label: t.navMain),
+            NavigationDestination(
+                icon: const Icon(Icons.sports_esports_outlined),
+                selectedIcon: const Icon(Icons.sports_esports_outlined),
+                label: t.navMatches),
+            NavigationDestination(
+                icon: const Icon(Icons.newspaper_outlined),
+                selectedIcon: const Icon(Icons.newspaper_outlined),
+                label: t.navNews),
+            NavigationDestination(
+                icon: const Icon(Icons.bar_chart_outlined),
+                selectedIcon: const Icon(Icons.bar_chart_outlined),
+                label: t.navStatistics),
+            NavigationDestination(
+                icon: const Icon(Icons.person_outline),
+                selectedIcon: const Icon(Icons.person_outline),
+                label: t.navProfile),
+          ],
+        ),
       ),
     );
   }
@@ -68,49 +104,12 @@ class _ComingSoon extends StatelessWidget {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
-        child: Text(text, textAlign: TextAlign.center),
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
       ),
-    );
-  }
-}
-
-class _ProfilePlaceholder extends StatelessWidget {
-  const _ProfilePlaceholder({
-    required this.locale,
-    required this.onLocaleChanged,
-  });
-
-  final Locale locale;
-  final ValueChanged<Locale> onLocaleChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        Text(t.signInTitle, style: Theme.of(context).textTheme.headlineSmall),
-        const SizedBox(height: 16),
-        // Enabled once the backend offers a mobile sign-in flow.
-        FilledButton.icon(
-          onPressed: null,
-          icon: const Icon(Icons.send),
-          label: Text(t.signInWithTelegram),
-        ),
-        const SizedBox(height: 32),
-        Text(t.language, style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 8),
-        SegmentedButton<String>(
-          segments: const [
-            // Language names are shown in their own language on purpose.
-            ButtonSegment(value: 'uz', label: Text('O‘zbekcha')),
-            ButtonSegment(value: 'ru', label: Text('Русский')),
-            ButtonSegment(value: 'en', label: Text('English')),
-          ],
-          selected: {locale.languageCode},
-          onSelectionChanged: (value) => onLocaleChanged(Locale(value.first)),
-        ),
-      ],
     );
   }
 }
